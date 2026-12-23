@@ -27,6 +27,7 @@
 #include "utils/memutils.h"
 #include "utils/resowner.h"
 #include "utils/syscache.h"
+#include "utils/tuplestore.h"
 #include "functions.h"
 
 /* DNF: [] = unknown; [[]] = always; [[1,2],[3]] = (arg1 AND arg2) OR arg3.

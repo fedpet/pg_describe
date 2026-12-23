@@ -12,8 +12,14 @@ permissions:
 
 jobs:
   extension:
-    name: extension and upgrades (PostgreSQL 18)
+    name: extension and upgrades (PostgreSQL ${{ matrix.pg }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        pg: [18, 19]
+    env:
+      PG_MAJOR: ${{ matrix.pg }}
     steps:
       - uses: actions/checkout@v4
 

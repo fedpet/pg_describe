@@ -1,7 +1,7 @@
 # pg_describe
 
 [![CI](https://github.com/fedpet/pg_describe/actions/workflows/ci.yml/badge.svg)](https://github.com/fedpet/pg_describe/actions/workflows/ci.yml)
-[![PostgreSQL 18](https://img.shields.io/badge/PostgreSQL-18-336791)](https://www.postgresql.org/)
+[![PostgreSQL 18 and 19](https://img.shields.io/badge/PostgreSQL-18%20%7C%2019-336791)](https://www.postgresql.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 **pg_describe reports what a query would return, without running it.**
@@ -9,7 +9,7 @@
 An independently maintained fork of
 [sajonaro/pg_describe](https://github.com/sajonaro/pg_describe), focused on
 language-neutral query metadata for code generators and developer tools.
-Supported and tested on PostgreSQL 18.
+Supported and tested on PostgreSQL 18 and 19.
 
 ```sql
 SELECT ord, name, type_name, result_not_null

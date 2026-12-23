@@ -41,7 +41,7 @@ $$;
 
 CREATE FUNCTION pg_temp.assert_upgrade() RETURNS void LANGUAGE plpgsql AS $$
 BEGIN
-  IF (SELECT extversion FROM pg_extension WHERE extname = 'pg_describe') <> '2.2.0'
+  IF (SELECT extversion FROM pg_extension WHERE extname = 'pg_describe') <> '2.3.0'
     OR pg_get_functiondef('upgrade_check.pg_describe(text)'::regprocedure)
        IS DISTINCT FROM (SELECT definition FROM fresh_definition)
     OR pg_get_functiondef('upgrade_check.pg_describe_functions(text[])'::regprocedure)
@@ -79,23 +79,28 @@ $$;
 
 DROP EXTENSION pg_describe;
 CREATE EXTENSION pg_describe SCHEMA upgrade_check VERSION '1.0.0';
-ALTER EXTENSION pg_describe UPDATE TO '2.2.0';
+ALTER EXTENSION pg_describe UPDATE TO '2.3.0';
 SELECT pg_temp.assert_upgrade();
 
 DROP EXTENSION pg_describe;
 CREATE EXTENSION pg_describe SCHEMA upgrade_check VERSION '1.1.0';
-ALTER EXTENSION pg_describe UPDATE TO '2.2.0';
+ALTER EXTENSION pg_describe UPDATE TO '2.3.0';
 SELECT pg_temp.assert_upgrade();
 
 DROP EXTENSION pg_describe;
 CREATE EXTENSION pg_describe SCHEMA upgrade_check VERSION '1.0.0';
 ALTER EXTENSION pg_describe UPDATE TO '1.1.0';
-ALTER EXTENSION pg_describe UPDATE TO '2.2.0';
+ALTER EXTENSION pg_describe UPDATE TO '2.3.0';
 SELECT pg_temp.assert_upgrade();
 
 DROP EXTENSION pg_describe;
 CREATE EXTENSION pg_describe SCHEMA upgrade_check VERSION '2.0.0';
-ALTER EXTENSION pg_describe UPDATE TO '2.2.0';
+ALTER EXTENSION pg_describe UPDATE TO '2.3.0';
+SELECT pg_temp.assert_upgrade();
+
+DROP EXTENSION pg_describe;
+CREATE EXTENSION pg_describe SCHEMA upgrade_check VERSION '2.2.0';
+ALTER EXTENSION pg_describe UPDATE TO '2.3.0';
 SELECT pg_temp.assert_upgrade();
 
 ROLLBACK;
