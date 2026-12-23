@@ -2,7 +2,7 @@
 
 ## Requirements
 
-Supported and tested on **PostgreSQL 18**. Building requires a C compiler,
+Supported and tested on **PostgreSQL 18 and 19**. Building requires a C compiler,
 PostgreSQL server headers and PGXS. The extension must be compiled against the
 server major version where it will run.
 
@@ -31,8 +31,8 @@ Install the server headers:
 
 | Distribution | Package |
 |---|---|
-| Debian / Ubuntu | `postgresql-server-dev-18` |
-| RHEL / Fedora | `postgresql18-devel` |
+| Debian / Ubuntu | `postgresql-server-dev-19` |
+| RHEL / Fedora | `postgresql19-devel` |
 
 The Makefile uses the `pg_config` on your PATH. To select a specific installation:
 

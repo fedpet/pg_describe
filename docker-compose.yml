@@ -15,7 +15,8 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d pg_describe_demo"]
+      # Over TCP: the temporary server of the first start only has the socket.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d pg_describe_demo"]
       interval: 2s
       timeout: 3s
       retries: 40

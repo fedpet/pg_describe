@@ -1,0 +1,1 @@
+-- No SQL changes. Version 2.3.0 adds support for PostgreSQL 19.

@@ -30,7 +30,7 @@ each supported upgrade path with a fresh installation. They run in a transaction
 that is rolled back.
 
 Analysis changes belong with regression SQL and expected output. CI tests
-PostgreSQL 18. Existing compatibility code can remain without making additional
+PostgreSQL 18 and 19; set `PG_MAJOR=19` to run the commands above on 19. Existing compatibility code can remain without making additional
 server versions supported.
 
 ## Documentation

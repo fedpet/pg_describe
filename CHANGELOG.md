@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.3.0
+
+- Support and test PostgreSQL 19 in addition to PostgreSQL 18.
+
 ## 2.2.0
 
 - Add statement/COPY transport metadata and language-neutral finite value facts.
